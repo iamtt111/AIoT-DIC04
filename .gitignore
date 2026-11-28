@@ -1,0 +1,30 @@
+DIC03*/
+
+# Local tool installations and downloaded installers
+/.tools/
+/scholar-node-download.zip
+/scholar-node-checksums.txt
+
+# Generated Overleaf import package (rebuild from paper/)
+/overleaf-ieee-draft.zip
+
+# LaTeX and BibTeX build output
+/paper/*.aux
+/paper/*.bbl
+/paper/*.bcf
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.run.xml
+/paper/*.synctex.gz
+/paper/*.toc
+/paper/*.pdf
+
+# Local environment secrets and editor / OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

@@ -1,0 +1,75 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{array}
+
+\begin{document}
+\title{A Personalized Weather Assistant for Context-Aware Decisions Using Multi-Source Environmental Data}
+\author{\IEEEauthorblockN{Author Name(s) to Be Confirmed}
+\IEEEauthorblockA{Affiliation to Be Confirmed\\
+Email to Be Confirmed}}
+\maketitle
+
+\begin{abstract}
+Weather forecasts and air-quality information can support decisions before outdoor activities, but users must interpret information from sources with different spatial and temporal coverage and relate it to their own plans. This paper proposes a personalized weather assistant for multi-stop itineraries in Taiwan. The proposed design aligns official weather forecasts and air-quality observations or forecasts with each stop, records data-quality limitations, and applies versioned rules to produce traceable preparation advice. A large language model is restricted to interpreting user requests and explaining recorded decisions; it does not independently determine environmental values or protective alerts. An evaluation plan compares an official-data display, fixed rules with templates, and the proposed combination of rules, explicit preferences, and language-model explanations. Planned measures include decision reproducibility, omission of important alerts, disclosure of data limitations, understandability, and response time. The work is a research proposal: implementation and experimental outcomes have not yet been verified.
+\end{abstract}
+
+\begin{IEEEkeywords}
+weather assistant, personalization, air quality, decision support, large language models, traceability
+\end{IEEEkeywords}
+
+\section{Introduction}
+People planning commutes and outdoor activities may need to consider precipitation, temperature, ultraviolet (UV) exposure, and air quality together. Such information is available from different services, but a forecast for an administrative area, a monitoring-station observation, and an area-level air-quality forecast may refer to different locations and time intervals. A user must also decide what the information means for an activity, exposure duration, and personal preferences. The World Meteorological Organization's impact-based forecasting guidance links forecasts with potential impacts and action \cite{wmo2015}. Its principal scope is multi-hazard warnings; we adapt its action-oriented idea to everyday itinerary planning without assuming equivalent validation.
+
+Conversational weather services already exist \cite{weathernews2025}, and recent studies connect language models with air-quality data or multi-agent analysis \cite{pan2025,gao2025}. Recommendation-agent research also studies user profiles and memory \cite{peng2025,chen2025}. These lines of work do not by themselves establish the reliability of personalized advice for daily multi-stop itineraries. In the literature reviewed for this proposal, we have not identified a complete evaluation that jointly tests source quality, explicit preferences, rule-based decisions, and constrained explanations in this particular setting. This observation is limited to the reviewed material and is not a claim that no related system exists.
+
+We ask: (1) how can heterogeneous official data be aligned to an itinerary while disclosing limitations; (2) how can explicit preferences inform advice without removing important protective alerts; and (3) can constrained explanations improve understandability while maintaining reproducible decisions? Our contributions are a proposed data-alignment and decision-record design, a boundary between rules and language generation, and a comparative evaluation plan. These are proposed contributions, not demonstrated improvements. The rest of the paper reviews related work, presents the scheme, describes the planned evaluation, and discusses limitations.
+
+\section{Related Work}
+\subsection{Weather and Environmental Decision Support}
+Weathernews describes a conversational weather agent \cite{weathernews2025}; the product description is not an independent evaluation of personalized outcomes. Joslyn \emph{et al.} study how people interpret probability of precipitation \cite{joslyn2009}. Their work motivates attention to forecast comprehension and precautionary decisions, rather than establishing the effectiveness of our personalization approach.
+
+Pan and Nipu describe an air-quality monitoring interface using the Model Context Protocol (MCP) \cite{pan2025}. Gao \emph{et al.} use an instructor--worker language-model system to analyze air quality during the January 2025 Los Angeles wildfires \cite{gao2025}. These studies illustrate environmental-data interaction, but their contexts and evaluations do not establish clinical correctness or the performance of our proposed assistant. In particular, textual similarity to a reference is not itself evidence of a health benefit.
+
+\subsection{Personalization and Environmental Context}
+Peng \emph{et al.} organize recommendation-agent research around profile, memory, planning, and action components \cite{peng2025}; Chen studies memory-assisted personalized recommendation \cite{chen2025}. Both concern general recommendation, not the direct measurement of outdoor environmental tolerance. Abdulraheem \emph{et al.} propose a dynamic personalized thermal-comfort model combining long short-term memory and reinforcement learning \cite{abdulraheem2025}. Its controlled indoor setting limits direct transfer to outdoor advice. A Taiwan conference abstract examines regional outdoor thermal-comfort trends \cite{shih2025}, while a systematic review reports geographical variation in awareness and use of the UV Index \cite{kaiser2025}; neither validates our proposed interface.
+
+Sun \emph{et al.} examine associations between short-term fine-particulate exposure and health outcomes in a US insured adult population \cite{sun2024}. Their population-level observational findings should not be translated directly into Taiwanese air-quality index (AQI) categories or personalized protective thresholds. WXImpactBench evaluates language models on disruptive-weather impact understanding \cite{yu2025}; its severe-weather setting is distinct from routine itinerary advice but illustrates the need for task-specific evaluation.
+
+\section{Proposed Scheme}
+\subsection{Scope and Inputs}
+The proposed assistant targets user-specified stops in Taiwan rather than route optimization or prediction of conditions between stops. Each stop includes a location, start and end times, activity type, and outdoor exposure. Explicit preferences represent, for example, comfort concerns and presentation priorities. Incomplete or ambiguous inputs are returned to the user for clarification. The system does not diagnose medical conditions or generate new weather forecasts.
+
+\subsection{Environmental Data and Quality}
+The design intends to use weather forecasts from Taiwan's Central Weather Administration and air-quality observations or applicable forecasts from the Ministry of Environment. Actual endpoints, variables, coverage, freshness limits, and access conditions remain to be confirmed. For each stop, a source adapter records the provider, data type, publication and retrieval times, validity interval, and spatial reference. A separate alignment stage checks the match between the stop and each available data item. An observation is identified as an observation and is not silently substituted for a future forecast.
+
+Missing, stale, spatially coarse, and unavailable data are retained as quality states. If air-quality data are unavailable for a stop, the system discloses that limitation and refrains from an air-quality judgment for that stop; weather dimensions may still be assessed when their own inputs are adequate. A monitoring station or an area-level forecast may not represent the precise conditions at an individual location.
+
+\subsection{Rules, Evidence, and Explanations}
+For each available dimension, a deterministic rules engine is intended to evaluate rain preparation, UV protection, air quality, and thermal comfort using the applicable source information and explicit preferences. Rule thresholds, sources of protective guidance, and version-control procedures are unresolved design inputs, not completed validations. Preferences may adjust comfort advice or ordering, but must not remove a triggered important protective alert.
+
+Each proposed \emph{segment decision} contains the stop identifier, environmental snapshot, applicable rule identifier and version, preference version, suggested actions, source evidence, and limitations. A trip-level aggregation merges repeated reminders while retaining their contributing stops and time intervals. These records are intended to support replay and review; reproducibility remains to be tested.
+
+A language model may translate an ambiguous request into a user-confirmed draft and explain a completed decision record. It must not introduce unrecorded measurements, alter alert priorities, or conceal material limitations. If the explanation cannot be checked against the record, the intended fallback is to present the structured decision and limitations directly. Post-trip feedback may produce a preference-update candidate; only the user's acceptance creates an updated preference. Authentication, retention, deletion, and other privacy controls remain open design decisions.
+
+\subsection{Illustrative Scenario}
+Consider a morning walking activity in Taichung and an afternoon outdoor activity in Changhua. The proposed workflow would align data independently to each stop. If no applicable afternoon air-quality forecast were available, the output would state this limitation rather than infer air quality from an earlier observation; other applicable weather advice could remain available. This example is conceptual and contains no observed weather values or test results.
+
+\section{Evaluation Plan and Limitations}
+\subsection{Comparison and Test Scenarios}
+We plan to compare three conditions: (A) an official-data display; (B) fixed rules with fixed text templates; and (C) the proposed rules, explicit preferences, and language-model explanations. The comparison should use the same eligible itinerary and environmental snapshots, while recognizing that a raw-data display and generated advice produce different outputs. Tasks and scoring criteria must therefore be defined before comparison. An additional language-model-only baseline is a possible extension, not a committed experimental condition.
+
+Candidate scenarios include stops in multiple townships, rain preparation, extended outdoor exposure under high UV, the same AQI with different principal pollutants, transitions between observations and forecasts, and missing or stale information. The dataset, sample size, reference judgments, raters, rule thresholds, model settings, number of repeated generations, and analysis plan remain to be specified before any evaluation.
+
+\subsection{Measures and Current Status}
+Candidate measures include decision replay agreement, important-alert omission rate, limitation-disclosure rate, participant ratings of understandability and usefulness, source-request success rate, and response latency. Each measure requires a defined numerator, denominator, eligibility rule, and ground truth. Subjective satisfaction and reliability should be reported separately; favorable wording must not compensate for missing important alerts.
+
+No implementation, simulation, user study, or measured improvement has been verified in the materials available for this draft. Thus, no numerical system results or effectiveness claims are reported. The literature review is limited rather than systematic, and source coverage, geographical representativeness, safety rules, and explanation validation require further investigation.
+
+\section{Conclusion}
+This paper proposes an itinerary-aware weather assistant that combines official environmental data, explicit user preferences, versioned rules, evidence records, and constrained language-model explanations. Its intended focus is traceable preparation advice under heterogeneous data coverage. Future work includes selecting and validating source endpoints and protective guidance, implementing privacy controls and the proposed workflow, and conducting the planned comparison. The proposed benefits remain hypotheses until evaluated.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
